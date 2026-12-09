@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2, Loader2, X } from 'lucide-react';
-import { supabase } from '@/lib/supabase';
 import type { Tier } from './Tickets';
 
 type Props = {
@@ -46,20 +45,8 @@ export default function BookingModal({ tier, onClose }: Props) {
     setStatus('submitting');
     setErrorMsg('');
 
-    const { error } = await supabase.from('ticket_orders').insert({
-      tier: tier.name,
-      name: name.trim(),
-      email: email.trim(),
-      quantity,
-    });
-
-    if (error) {
-      setErrorMsg(
-        'Не удалось сохранить бронь. Проверьте данные и попробуйте ещё раз.'
-      );
-      setStatus('error');
-      return;
-    }
+    // Имитация отправки заявки — данные не сохраняются на сервере
+    await new Promise((resolve) => setTimeout(resolve, 800));
 
     setStatus('success');
   };
